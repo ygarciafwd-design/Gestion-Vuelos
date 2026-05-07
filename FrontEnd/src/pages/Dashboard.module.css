@@ -1,0 +1,90 @@
+.page { display: flex; flex-direction: column; gap: 1.5rem; animation: fadeUp 0.5s ease both; }
+
+.hero {
+  background: linear-gradient(135deg, var(--ink-3) 0%, rgba(0,40,120,0.4) 100%);
+  border: 1px solid rgba(0,102,255,0.2);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0,102,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.heroContent { position: relative; z-index: 1; }
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-top: 0.25rem;
+}
+.heroPlaneSVG { width: 140px; opacity: 0.9; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 1200px) { .statsGrid { grid-template-columns: repeat(2, 1fr); } }
+
+.statCard { animation: fadeUp 0.5s ease both; }
+.statHeader { display: flex; align-items: center; gap: 0.5rem; }
+.statIcon { font-size: 0.9rem; }
+.statTrend { margin-top: 0.35rem; }
+
+.color_sky .statIcon { color: var(--sky-bright); }
+.color_gold .statIcon { color: var(--gold); }
+.color_green .statIcon { color: var(--green); }
+.color_purple .statIcon { color: #b07aff; }
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 900px) { .gridTwo { grid-template-columns: 1fr; } }
+
+.vueloRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  transition: background 0.15s;
+}
+.vueloRow:hover { background: var(--white-5); }
+
+.vueloCode {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--sky-bright);
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.barTrack {
+  height: 6px;
+  background: var(--white-10);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: barGrow 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes barGrow {
+  from { width: 0 !important; }
+}
